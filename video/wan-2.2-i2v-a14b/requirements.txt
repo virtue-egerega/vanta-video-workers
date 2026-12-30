@@ -1,0 +1,22 @@
+# Runtime dependencies for the GPU worker image.
+# torch and torchvision are NOT listed here: the Dockerfile installs them from the
+# PyTorch CUDA 12.8 wheel index. The Wan 2.2 code is copied in at a pinned commit.
+#
+# Left out of upstream's requirements.txt on purpose: flash_attn (see
+# use_sdpa_attention in inference.py), and opencv-python, torchaudio and dashscope,
+# which only its other pipelines and prompt extension use.
+transformers==4.51.3       # upstream allows >=4.49.0,<=4.51.3
+diffusers==0.36.0          # base classes of WanModel and the schedulers
+huggingface_hub==0.36.0    # transformers 4.51 needs <1.0
+accelerate==1.10.1         # low-memory from_pretrained
+numpy==1.26.4              # upstream requires <2
+einops==0.8.2
+easydict==1.13
+ftfy==6.3.1
+imageio==2.37.4
+imageio-ffmpeg==0.6.0      # bundles the ffmpeg binary
+tqdm==4.67.1
+runpod==2.5.0
+requests==2.34.2
+boto3==1.44.23             # S3-compatible upload (AWS S3, R2, B2, MinIO)
+pillow==13.0.0

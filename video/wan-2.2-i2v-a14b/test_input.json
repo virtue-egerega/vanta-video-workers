@@ -1,0 +1,9 @@
+{
+  "input": {
+    "image_url": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B/resolve/main/examples/i2v_input.JPG",
+    "prompt": "A white cat wearing sunglasses sits on a surfboard as waves roll in behind it. The cat slowly turns its head towards the camera while the sea breeze moves its fur.",
+    "resolution": "480p",
+    "num_frames": 81,
+    "seed": 42
+  }
+}
